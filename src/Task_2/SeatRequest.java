@@ -2,9 +2,9 @@ package Task_2;
 
 public class SeatRequest {
     /*
-    * customerId  (int)    : ID of the customer requesting a seat.
-    * movieName   (String) : Movie name of the request seat.
-    * requestTime (long)   : Timestamp of the request.
+    * customerId  (int)    : Customer ID to request a seat.
+    * movieName   (String) : Movie name for the requested seat.
+    * requestTime (long)   : Requested Time.
     */
     private int customerId;
     private String movieName;
