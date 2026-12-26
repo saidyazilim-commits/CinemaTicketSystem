@@ -7,7 +7,7 @@ public class Ticket {
     private String seatNumber;
     private String showTime;
 
-    Ticket(int ticketId, String customerName, String movieName, String seatNumber, String showTime) {
+    public Ticket(int ticketId, String customerName, String movieName, String seatNumber, String showTime) {
         this.ticketId = ticketId;
         this.customerName = customerName;
         this.movieName = movieName;
@@ -25,9 +25,9 @@ public class Ticket {
     }
 
     int getTicketId() {return ticketId;}
-    String getCustomerName() {return customerName;}
-    String getMovieName() {return movieName;}
-    String getSeatNumber() {return seatNumber;}
-    String getShowTime() {return showTime;}
+    public String getCustomerName() {return customerName;}
+    public String getMovieName() {return movieName;}
+    public String getSeatNumber() {return seatNumber;}
+    public String getShowTime() {return showTime;}
 
 }

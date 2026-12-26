@@ -86,4 +86,53 @@ public class TicketList {
             current = current.next;
         }
     }
+    // Merges two sorted lists by comparing their heads and putting the smaller one first.
+    private Node merge(Node a, Node b) {
+        if (a == null) {
+            return b;
+        }
+        if (b == null) {
+            return a;
+        }
+        if (a.ticket.getShowTime().compareTo(b.ticket.getShowTime()) <= 0) {
+            a.next = merge(a.next, b);
+            return a;
+        }
+        else  {
+            b.next = merge(a, b.next);
+            return b;
+        }
+    }
+    // fast moves two steps and slow moves one; when fast reaches the end, slow is in the middle.
+    private Node getMiddle(Node head) {
+        if (head == null) {
+            return null;
+        }
+        Node fast = head;
+        Node slow = head;
+        while (fast.next != null && fast.next.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+        }
+        return slow;
+    }
+    // Splits the list in half; skipping mid.next = null leaves the left half attached and causes an infinite loop.
+    private Node mergeSort(Node head) {
+        if (head == null) {
+            return null;
+        }
+        if (head.next == null) {
+            return head;
+        }
+        Node mid = getMiddle(head);
+        Node secondHalf = mid.next;
+        mid.next = null;
+        Node left = mergeSort(head);
+        Node right = mergeSort(secondHalf);
+        return merge(left, right);
+    }
+    // Updates head because sorting can change the first node.
+    public void sortByShowTime() {
+        head = mergeSort(head);
+    }
 }
