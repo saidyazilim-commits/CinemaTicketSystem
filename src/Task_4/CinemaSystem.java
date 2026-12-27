@@ -65,14 +65,22 @@ public class CinemaSystem {
         cancellationStack.printStack();
     }
 
+    // Prints methods for all the data structure parts (Linked list, Queue, Stack).
     public void printSystemState() {
-        System.out.println(" --------------- Tickets ---------------");
+        System.out.println("--------------- Tickets ---------------");
         printTickets();
         System.out.println();
-        System.out.println(" --------------- Seats ---------------");
+        System.out.println("--------------- Seats ---------------");
         printQueue();
         System.out.println();
-        System.out.println(" --------------- Cancellations ---------------");
+        System.out.println("--------------- Cancellations ---------------");
         printStack();
     }
+
+    // Prints the sorted ticketList by using Merge Sort
+    public void printSortedTickets() {
+        ticketList.sortByShowTime();
+        ticketList.printList();
+    }
+
 }
